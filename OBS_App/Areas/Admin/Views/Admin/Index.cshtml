@@ -1,0 +1,249 @@
+﻿@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="row">
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+        <div class="card bg-comman w-100">
+            <div class="card-body">
+                <div class="db-widgets d-flex justify-content-between align-items-center">
+                    <div class="db-info">
+                        <h6>Öğrenciler</h6>
+                        <h3>@ViewBag.ogrenci_sayısı</h3>
+                    </div>
+                    <div class="db-icon">
+                        <img width="60px" src="https://cdn3d.iconscout.com/3d/premium/thumb/male-graduate-student-9638045-7889079.png" alt="Dashboard Icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex" onclick="resetNotificationCount()">
+        <div class="card bg-comman w-100">
+            <div class="card-body">
+                <div class="db-widgets d-flex justify-content-between align-items-center">
+                    <div class="db-info">
+                        <h6>Öğretmenler</h6>
+                        <h3>@ViewBag.ogretmen_sayısı</h3>
+                    </div>
+                    <div class="db-icon">
+                        <img width="60px" src="https://cdn3d.iconscout.com/3d/premium/thumb/male-teacher-10074802-8187379.png" alt="Dashboard Icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+        <div class="card bg-comman w-100">
+            <div class="card-body">
+                <div class="db-widgets d-flex justify-content-between align-items-center">
+                    <div class="db-info">
+                        <h6>Bölümler</h6>
+                        <h3>@ViewBag.bolum_sayısı</h3>
+                    </div>
+                    <div class="db-icon">
+                        <img width="60px" src="https://cdn3d.iconscout.com/3d/premium/thumb/geography-book-8013528-6430667.png" alt="Dashboard Icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-sm-6 col-12 d-flex">
+        <div class="card bg-comman w-100">
+            <div class="card-body">
+                <div class="db-widgets d-flex justify-content-between align-items-center">
+                    <div class="db-info">
+                        <h6>Fakülteler</h6>
+                        <h3>@ViewBag.fakulte_sayısı</h3>
+                    </div>
+                    <div class="db-icon">
+                        <img width="70px" src="https://cdn3d.iconscout.com/3d/premium/thumb/school-building-9609721-7762972.png" alt="Dashboard Icon">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-lg-6">
+
+        <div class="card card-chart">
+            <div class="card-header">
+                <div class="row align-items-center">
+                    <div class="col-6">
+                        <h5 class="card-title">Bölümlere Göre Öğrenci Sayıları</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="s-bar"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-md-12 col-lg-6">
+
+		<div class="card card-chart">
+			<div class="card-header">
+				<div class="row align-items-center">
+					<div class="col-6">
+						<h5 class="card-title">Öğrenci Cinsiyetleri Sayısı</h5>
+					</div>
+					<div class="col-6">
+						<ul class="chart-list-out">
+							<li><span class="circle-dark_blue"></span>Erkekler</li>
+							<li><span class="circle-pink"></span>Kadınlar</li>
+							<li class="star-menus"><a href="javascript:;"><i class="fas fa-ellipsis-v"></i></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="card-body">
+				<div id="admin_bar"></div>
+			</div>
+		</div>
+
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-6 d-flex">
+
+        <div class="card flex-fill student-space comman-shadow">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="card-title">Son Akademik Etkinlikler</h5>
+                <ul class="chart-list-out student-ellips">
+                    <a asp-controller="Takvim" asp-action="Ekle_Guncelle" asp-route-id="0" style="margin-right:20px" class="btn btn-primary btn-sm">Etkinlik Ekle</a>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table star-student table-hover table-center table-borderless table-striped">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="text-center">Başlangıç Tarihi</th>
+                                <th class="text-center">Bitiş Tarihi</th>
+                                <th class="text-center">Aktivite</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+							@foreach (var etkinlik in ViewBag.takvim)
+							{
+								<tr>
+									<td class="text-center">@etkinlik.AkademikTakvimBaslangic</td>
+									<td class="text-center">@etkinlik.AkademikTakvimBitis</td>
+									<td>@etkinlik.AkademikTakvimAktivite</td>
+								</tr>
+							}
+							
+
+						</tbody>
+					</table>
+				</div>
+				@if (ViewBag.takvim.Count == 0)
+				{
+					<br>
+					<h5 class="text-danger" style="text-align:center"> Akademik Etkinlik Bulunmamaktadır! </h5>
+				}
+			</div>
+		</div>
+
+    </div>
+
+    @* Duyru Kısmı *@
+    <div class="col-xl-6 d-flex">
+
+        <div class="card flex-fill comman-shadow">
+            <div class="card-header d-flex align-items-center">
+                <h5 class="card-title ">Son Duyurular </h5>
+                <ul class="chart-list-out student-ellips">
+                    <a asp-controller="Duyuru" asp-action="Index" style="margin-right:20px" class="btn btn-primary btn-sm">Tüm Duyurular</a>
+                </ul>
+            </div>
+            <div class="card-body">
+                <div class="activity-groups">
+
+                    @if (ViewBag.duyurular != null)
+                    {
+                        @foreach (var duyuru in ViewBag.duyurular)
+                        {
+                            <div class="activity-awards">
+                                <div class="award-boxs">
+                                    <img width="30px" src="~/panel/img/icons/award-icon-03.svg">
+                                </div>
+                                <div class="award-list-outs">
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#duyuruModal_@duyuru.Id">@duyuru.DuyuruBaslik</a>
+                                    <h5 class="duyuruMesaj">@duyuru.DuyuruMesaj</h5>
+                                </div>
+                                <div style="text-align:center; display: flex; justify-content: center;" class="award-time-list">
+                                    <div class="col">
+                                        <span>@duyuru.OlusturmaTarihi</span>
+                                        <br>
+                                    </div>
+                                </div>
+                            </div>
+                            //Modal
+                            <div class="modal fade text-center" id="duyuruModal_@duyuru.Id" tabindex="-1" role="dialog" data-bs-toggle="modal" data-bs-target="#duyuruModal_@duyuru.Id" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div style="background-color:ghostwhite; border-radius:20px" class="modal-content">
+                                        <div style="background-color:royalblue;" class="modal-header">
+                                            <h5 style="flex: 50%; color:aliceblue" class="modal-title" id="duyuruModalLabel_@duyuru.Id">@duyuru.DuyuruBaslik</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <p>@duyuru.DuyuruMesaj</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                    }
+                    else
+                    {
+                        <h5 class="text-danger" style="text-align:center"> Duyuru Bulunmamaktadır! </h5>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<script>
+    function openDuyuruModal(duyuruId) {
+        $('#duyuruModal_' + duyuruId).modal('show');
+    }
+</script>
+<script>
+    // Her bir duyuru için kısaltılmış mesajları güncelleyen fonksiyon
+    function kisaltmaYap(duyuruMesajiElementi) {
+        var duyuruMesaji = duyuruMesajiElementi.textContent;
+
+        if (duyuruMesaji.length > 50) {
+            duyuruMesajiElementi.textContent = duyuruMesaji.substring(0, 60) + "...";
+        }
+    }
+
+    // Her bir duyurunun kısaltılmış mesajını güncelleyin
+    var duyuruMesajlar = document.querySelectorAll(".duyuruMesaj");
+    duyuruMesajlar.forEach(kisaltmaYap);
+</script>
+
+@if (TempData["success"] != null)
+{
+    <script src="~/panel/plugins/sweetalert/sweetalert2.all.min.js"></script>
+    <script src="~/panel/plugins/sweetalert/sweetalerts.min.js"></script>
+
+    <script>
+        var successMessage = "@TempData["success"]";
+
+        Swal.fire({
+            title: successMessage,
+            icon: "success"
+        });
+    </script>
+}

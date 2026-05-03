@@ -1,0 +1,50 @@
+﻿@model AkademikTakvim
+@{
+    ViewData["Title"] = "Ekle";
+}
+
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Ekle_Guncelle" asp-controller="Takvim" method="post">
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="form-title"><span>Akademik Takvim Ekle</span></h5>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <div class="form-group local-forms">
+                                <label>Başlangıç Tarihi<span class="login-danger">*</span></label>
+                                <input asp-for="AkademikTakvimBaslangic" class="form-control" type="date">
+                                <span asp-validation-for="AkademikTakvimBaslangic" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <div class="form-group local-forms">
+                                <label>Bitiş Tarihi<span class="login-danger">*</span></label>
+                                <input asp-for="AkademikTakvimBitis" class="form-control" type="date">
+                                <span asp-validation-for="AkademikTakvimBitis" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4">
+                            <div class="form-group local-forms">
+                                <label>Aktivite<span class="login-danger">*</span></label>
+                                <input asp-for="AkademikTakvimAktivite" class="form-control" type="text">
+                                <span asp-validation-for="AkademikTakvimAktivite" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="student-submit">
+                                <button type="submit" class="btn btn-primary">Kaydet</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

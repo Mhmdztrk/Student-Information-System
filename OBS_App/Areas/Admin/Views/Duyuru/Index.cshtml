@@ -1,0 +1,140 @@
+﻿@model IEnumerable<Duyuru>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="row">
+    <div class="col-md-9">
+        <h3>Tüm Duyurular</h3>
+    </div>
+    <div class="col-md-3 text-md-end">
+        <a asp-controller="Duyuru" asp-action="Ekle_Guncelle" asp-route-id="0" class="btn btn-primary btn-blog mb-3"><i class="feather-plus-circle me-1"></i> Yeni Ekle</a>
+    </div>
+</div>
+
+<div class="row">
+    @if (Model.Count() != 0)
+    {
+        @foreach (var duyuru in Model)
+        {
+            <div class="col-md-6 col-xl-4 col-sm-12 d-flex">
+                <div class="blog grid-blog flex-fill">
+                    <div class="blog-image">
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#duyuruModal_@duyuru.Id"><img style="height: 250px; width:600px" class="img-fluid" src="https://www.creativefabrica.com/wp-content/uploads/2019/04/University-icon-by-marco.livolsi2014-5-580x386.jpg" alt="Ana Resim"></a>
+                    </div>
+                    <div class="blog-content">
+                        <ul class="entry-meta meta-item">
+                            <li>
+                                <div class="post-author">
+                                    <a href="#" data-bs-toggle="modal" data-bs-target="#duyuruModal_@duyuru.Id">
+                                        <img src="https://webupload.gazi.edu.tr/upload/30/2022/8/12/1e7b0909-dabc-49c6-8ae3-b03b3fd19928-ogrenci-bilgi-sistemi.png" alt="Yazar Resim">
+                                        <span>
+                                            @if (duyuru.OgretmensId != null)
+                                            {
+                                                <span class="post-title">@duyuru.Ogretmens?.OgretmenAdSoyad @duyuru.Ogretmens?.OgretmenSoyad</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="post-title">Admin</span>
+                                            }
+                                            <span class="post-date"><i class="far fa-clock"></i> @duyuru.OlusturmaTarihi</span>
+                                        </span>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                        <h3 class="blog-title"><a href="#" data-bs-toggle="modal" data-bs-target="#duyuruModal_@duyuru.Id">@duyuru.DuyuruBaslik </a></h3>
+                        <p>@duyuru.DuyuruMesaj</p>
+                    </div>
+                    <div class="row">
+                        <div class="edit-options">
+                            <div class="edit-delete-btn">
+                                <a asp-controller="Duyuru" asp-action="Ekle_Guncelle" asp-route-id="@duyuru.Id" class="text-success"><i class="feather-edit-3 me-1"></i> Düzenle</a>
+                                <a onclick="confirmDelete(@duyuru.Id)" class="btn btn-sm bg-danger-light">
+                                    <i class="feather-trash-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duyuru Modal -->
+            <div class="modal fade text-center" id="duyuruModal_@duyuru.Id" tabindex="-1" role="dialog" aria-labelledby="duyuruModalLabel_@duyuru.Id" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div style="background-color:ghostwhite; border-radius:20px" class="modal-content">
+                        <div style="background-color:royalblue;" class="modal-header">
+                            <h5 style="flex: 50%; color:aliceblue" class="modal-title" id="duyuruModalLabel_@duyuru.Id">@duyuru.DuyuruBaslik</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p>@duyuru.DuyuruMesaj</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="blog grid-blog flex-fill">
+            <h4 class="text-danger" style="text-align:center">Duyuru Bulunmamaktadır!</h4>
+        </div>
+    }
+</div>
+
+
+@if (TempData["success"] != null)
+{
+    <script src="~/panel/plugins/sweetalert/sweetalert2.all.min.js"></script>
+    <script src="~/panel/plugins/sweetalert/sweetalerts.min.js"></script>
+
+    <script>
+        var successMessage = "@TempData["success"]";
+
+        Swal.fire({
+            title: successMessage,
+            icon: "success"
+        });
+    </script>
+}
+@section Scripts {
+    <script src="~/panel/plugins/sweetalert/sweetalert2.all.min.js"></script>
+    <script src="~/panel/plugins/sweetalert/sweetalerts.min.js"></script>
+    <script>
+        function confirmDelete(id) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: "btn btn-success",
+                    cancelButton: "btn btn-danger"
+                },
+                buttonsStyling: false
+            });
+            swalWithBootstrapButtons.fire({
+                title: "Silmek İstediğinize Emin Misiniz?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Evet!",
+                cancelButtonText: "İptal!",
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('@Url.Action("Sil", "Duyuru")', { id: id })
+                        .done(() => swalWithBootstrapButtons.fire(
+                            "İşlem Başarılı!",
+                            "",
+                            "success"
+                        ).then(() => window.location.href = '@Url.Action("Index", "Duyuru")'));
+                } else if (
+                    result.dismiss === Swal.DismissReason.cancel
+                ) {
+                    swalWithBootstrapButtons.fire({
+                        title: "İşlem İptal Edildi!",
+                        text: "",
+                        icon: "error"
+                    });
+                }
+            });
+        }
+    </script>
+
+}

@@ -1,0 +1,197 @@
+﻿@model IEnumerable<Ders>
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="student-group-form">
+    <div class="row">
+        <div class="col-lg-5 col-md-7">
+            <div class="form-group">
+                <input type="text" class="form-control" id="dersArama" placeholder="Ders İsmine Göre Ara ..." oninput="aramaYap()">
+            </div>
+        </div>
+        <div class="col-lg-5 col-md-7">
+            <div class="form-group">
+                <input type="text" class="form-control" id="dersHocasıArama" placeholder="Ders Hocasına Göre Ara ..." oninput="aramaYap()">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card card-table">
+            <div class="card-body">
+
+                <div class="page-header">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <h3 class="page-title">Dersler</h3>
+                        </div>
+                        <div class="col-auto text-end float-end ms-auto download-grp">
+                            <a asp-controller="Ders" asp-action="Ekle_Guncelle" asp-route-id="0" class="btn btn-primary"><i class="fas fa-plus"></i> Ekle</a>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="table border-0 star-student table-hover table-center mb-0  table-striped">
+                    <thead class="student-thread">
+                        <tr>
+                            <th>ID</th>
+                            <th>Ders Adı</th>
+                            <th>Ders Kod</th>
+                            <th>Bölüm</th>
+                            <th>Ders Hocası</th>
+                            <th>Ders Kredi</th>
+                            <th>Ders Akts</th>
+                            <th>Öğrenci Sayısı</th>
+                            <th class="text-end">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        @foreach (var ders in Model)
+                        {
+                            <tr>
+                                <td>@ders.Id</td>
+                                <td>
+                                    <h2>
+                                        <a>@ders.DersAd</a>
+                                    </h2>
+                                </td>
+                                <td>@ders.DersKod</td>
+                                <td>@ders.Bolum?.BolumAd</td>
+                                <td>
+                                    @if (@ders.Ogretmens == null)
+                                    {
+                                        <span>Yok</span>
+                                    }
+                                    else
+                                    {
+                                        @ders.Ogretmens.OgretmenAdSoyad
+                                    }
+                                </td>
+                                <td>@ders.DersKredi</td>
+                                <td>@ders.DersAkts</td>
+                                <td>
+                                    @if (ders.Bolum == null)
+                                    {
+                                        <span>Yok</span>
+                                    }
+                                    else
+                                    {
+                                        @ders.Bolum.Ogrencisler.Count
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="actions">
+                                        <a asp-action="Detay" asp-route-id="@ders.Id" class="btn btn-sm bg-success-light me-2">
+                                            <i class="feather-eye"></i>
+                                        </a>
+                                        <a asp-controller="Ders" asp-action="Ekle_Guncelle" asp-route-id="@ders.Id" class="btn btn-sm bg-danger-light me-2">
+                                            <i class="feather-edit"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm bg-success-light me-2" data-bs-toggle="modal" data-bs-target="#asdf_@ders.Id"><i class="fas fa-user"></i></button>
+
+                                        <a onclick="confirmDelete(@ders.Id)" class="btn btn-sm bg-danger-light">
+                                            <i class="feather-trash-2"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <div id="asdf_@ders.Id" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div style="background-color:ghostwhite; border-radius:20px;" class="modal-content">
+                                        <div style="background-color:royalblue" class="modal-header">
+                                            <h4 class="modal-title">Öğretmen Atama İşlemleri</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body p-4">
+                                            <div class="row">
+                                                <form asp-action="DersAtaGuncelle" asp-controller="Atama" method="post">
+                                                    <div class="col-12 col-sm-12">
+                                                        <div class="form-group local-forms">
+                                                            <input type="hidden" name="modal" value="@ders.Id" />
+                                                            <label>Öğretmen Seçiniz.<span class="login-danger">*</span></label>
+                                                            <select name="ogretmenAdSoyad" asp-items="ViewBag.Ogretmen" class="form-control select2">
+                                                                <option>Seçiniz</option>
+                                                            </select>
+                                                            <span asp-validation-for="@ders.OgretmensId" class="text-danger"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-12 text-center">
+                                                        <div class="student-submit">
+                                                            <button type="submit" class="btn btn-primary">Kaydet</button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (TempData["success"] != null)
+{
+	<script src="~/panel/plugins/sweetalert/sweetalert2.all.min.js"></script>
+	<script src="~/panel/plugins/sweetalert/sweetalerts.min.js"></script>
+
+	<script>
+		var successMessage = "@TempData["success"]";
+
+		Swal.fire({
+			title: successMessage,
+			icon: "success"
+		});
+	</script>
+}
+@section Scripts {
+    <script src="~/panel/plugins/sweetalert/sweetalert2.all.min.js"></script>
+    <script src="~/panel/plugins/sweetalert/sweetalerts.min.js"></script>
+    <script>
+        function confirmDelete(id) {
+            const swalWithBootstrapButtons = Swal.mixin({
+                customClass: {
+                    confirmButton: "btn btn-success",
+                    cancelButton: "btn btn-danger"
+                },
+                buttonsStyling: false
+            });
+            swalWithBootstrapButtons.fire({
+                title: "Silmek İstediğinize Emin Misiniz?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Evet!",
+                cancelButtonText: "İptal!",
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.post('@Url.Action("Sil", "Ders")', { id: id })
+                        .done(() => swalWithBootstrapButtons.fire(
+                            "İşlem Başarılı!",
+                            "",
+                            "success"
+                        ).then(() => window.location.href = '@Url.Action("Index", "Ders")'));
+                } else if (
+                    result.dismiss === Swal.DismissReason.cancel
+                ) {
+                    swalWithBootstrapButtons.fire({
+                        title: "İşlem İptal Edildi!",
+                        text: "",
+                        icon: "error"
+                    });
+                }
+            });
+        }
+    </script>
+    <script>
+       
+    </script>
+}
+     
